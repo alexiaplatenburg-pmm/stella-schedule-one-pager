@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stella Schedule — One-Pager A/B</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --db: #0A3047; --blue: #0C4061; --teal: #286382;
+  --lb: #87BFD9; --orange: #F26417; --bg: #F8F8F8;
+  --white: #ffffff; --mid: #3D5A6E; --muted: #6B8A9A;
+  --border: rgba(10,48,71,0.10);
+  --fh: 'Rubik', Arial, sans-serif;
+  --fe: 'Montserrat', Arial, sans-serif;
+  --fb: 'Montserrat', Georgia, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:#1C1C1C;font-family:var(--fb);}
+
+/* toggle bar */
+.toggle-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 0 14px;position:sticky;top:0;background:#1C1C1C;z-index:100;}
+.tb-label{font-family:var(--fe);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#666;}
+.tb-btn{font-family:var(--fe);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 18px;border-radius:3px;border:1.5px solid #444;background:transparent;color:#777;cursor:pointer;transition:all .15s;}
+.tb-btn.active{background:var(--orange);border-color:var(--orange);color:#fff;}
+
+.version{display:none;}
+.version.active{display:block;}
+
+/* page */
+.page{width:816px;margin:0 auto 48px;background:var(--bg);}
+
+/* header */
+.hdr{background:var(--db);padding:28px 48px 24px;display:flex;align-items:center;justify-content:space-between;}
+.hdr-left{display:flex;flex-direction:column;gap:3px;}
+.hdr-name{font-family:var(--fh);font-size:13px;font-weight:700;color:var(--lb);letter-spacing:.18em;}
+.hdr-sub{font-family:var(--fe);font-size:9px;color:rgba(135,191,217,.45);letter-spacing:.16em;text-transform:uppercase;}
+.hdr-badge{font-family:var(--fe);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);border:1.5px solid var(--orange);padding:4px 12px;border-radius:2px;}
+
+/* hero */
+.hero{background:var(--db);padding:8px 48px 36px;border-bottom:3px solid var(--orange);}
+.hero-eye{font-family:var(--fe);font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);margin-bottom:12px;}
+.hero-hl{font-family:var(--fh);font-size:40px;font-weight:700;line-height:1.06;color:#fff;text-transform:uppercase;margin-bottom:14px;}
+.hero-hl span{color:var(--orange);}
+.hero-body{font-size:13.5px;line-height:1.7;color:var(--lb);max-width:600px;}
+
+/* stats */
+.stats{background:var(--blue);display:flex;}
+.stat{flex:1;padding:18px 16px;border-right:1px solid rgba(135,191,217,.12);text-align:center;}
+.stat:last-child{border-right:none;}
+.stat-n{font-family:var(--fh);font-size:26px;font-weight:700;color:#fff;line-height:1;margin-bottom:4px;}
+.stat-n span{color:var(--orange);}
+.stat-l{font-family:var(--fe);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--lb);opacity:.75;}
+
+/* body */
+.body{padding:32px 48px 0;}
+.eye{font-family:var(--fe);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:16px;}
+.eye.orange{color:var(--orange);}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:28px;}
+.pillar{background:#fff;border:1px solid var(--border);border-top:3px solid var(--teal);border-radius:2px;padding:18px 16px 20px;}
+.pillar.orange-top{border-top-color:var(--orange);}
+.pillar-title{font-family:var(--fh);font-size:12px;font-weight:700;color:var(--db);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;line-height:1.2;}
+.pillar-body{font-size:11.5px;line-height:1.6;color:var(--mid);}
+
+/* two col */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+
+/* quote */
+.quote-card{background:var(--db);padding:22px 20px;border-radius:2px;}
+.qmark{font-family:var(--fh);font-size:42px;font-weight:700;color:var(--orange);line-height:.7;margin-bottom:10px;display:block;}
+.qtext{font-size:12px;line-height:1.65;color:var(--lb);font-style:italic;margin-bottom:12px;}
+.qattr{font-family:var(--fe);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(135,191,217,.5);}
+
+/* proof */
+.proof-card{background:#fff;border:1px solid var(--border);border-radius:2px;padding:18px 20px;}
+.proof-title{font-family:var(--fh);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--db);margin-bottom:12px;}
+.proof-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.proof-list li{display:flex;gap:8px;font-size:11.5px;line-height:1.5;color:var(--mid);}
+.pdot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex-shrink:0;margin-top:5px;}
+
+/* flywheel section */
+.flywheel{background:var(--db);margin:0 0 0;padding:28px 48px 32px;}
+.fw-eye{font-family:var(--fe);font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:10px;}
+.fw-title{font-family:var(--fh);font-size:18px;font-weight:700;color:#fff;text-transform:uppercase;margin-bottom:8px;line-height:1.15;}
+.fw-body{font-size:12px;line-height:1.65;color:var(--lb);max-width:580px;margin-bottom:22px;}
+.fw-agents{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.fw-agent{background:rgba(255,255,255,.05);border:1px solid rgba(135,191,217,.12);border-radius:3px;padding:12px 14px;}
+.fw-agent.featured{border-color:var(--orange);background:rgba(242,100,23,.08);}
+.fwa-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.fwa-name{font-family:var(--fh);font-size:11px;font-weight:700;color:#fff;}
+.fwa-name.featured-name{color:var(--orange);}
+.fwa-tag{font-family:var(--fe);font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:2px;}
+.tag-live{background:rgba(29,158,117,.2);color:#5DCAA5;}
+.tag-soon{background:rgba(135,191,217,.12);color:rgba(135,191,217,.6);}
+.fwa-desc{font-size:10.5px;line-height:1.55;color:rgba(135,191,217,.65);}
+
+/* footer */
+.footer{background:var(--db);border-top:1px solid rgba(135,191,217,.1);padding:20px 48px;display:flex;align-items:center;justify-content:space-between;}
+.footer-tag{font-family:var(--fe);font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(135,191,217,.5);}
+.footer-ctas{display:flex;gap:10px;}
+.cta{font-family:var(--fh);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 20px;border-radius:2px;cursor:pointer;border:none;}
+.cta-p{background:var(--orange);color:#fff;}
+.cta-s{background:transparent;color:var(--lb);border:1.5px solid rgba(135,191,217,.35)!important;}
+</style>
+</head>
+<body>
+
+<div class="toggle-bar">
+  <span class="tb-label">Version</span>
+  <button class="tb-btn active" onclick="show('a',this)">A — Capture more billable hours</button>
+  <button class="tb-btn" onclick="show('b',this)">B — Stop filling time slots</button>
+</div>
+
+<!-- ═══════════ VERSION A ═══════════ -->
+<div class="version active" id="va">
+<div class="page">
+
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="hdr-name">SERVICETRADE</div>
+      <div class="hdr-sub">Stella AI &nbsp;·&nbsp; Stella Schedule</div>
+    </div>
+    <div class="hdr-badge">Now Available</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-eye">AI-Powered Scheduling &nbsp;·&nbsp; Commercial Field Service</div>
+    <h1 class="hero-hl">Capture more<br><span>billable hours.</span></h1>
+    <p class="hero-body">Every shift your technicians work, there are billable hours your current scheduling process is leaving on the table. Mismatched routes, wrong tech assignments, avoidable gaps — Stella Schedule applies AI to eliminate the waste and capture the revenue you have already earned.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n"><span>20%</span></div><div class="stat-l">lift in billable hours per shift</div></div>
+    <div class="stat"><div class="stat-n"><span>30%</span></div><div class="stat-l">decrease in drive time</div></div>
+    <div class="stat"><div class="stat-n"><span>20%</span></div><div class="stat-l">increase in SLAs met</div></div>
+    <div class="stat"><div class="stat-n"><span>Seconds</span></div><div class="stat-l">to a ready-to-review schedule</div></div>
+  </div>
+
+  <div class="body">
+
+    <div class="eye" style="margin-top:28px;">Schedule for the business, not just the board</div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-title">Make scheduling a revenue driver</div>
+        <p class="pillar-body">Most tools fill time slots. Stella Schedule builds around the outcomes that drive commercial service performance — utilization, SLA execution, drive time, and revenue capture — and shows exactly where it creates value.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title">Operational wisdom in every schedule</div>
+        <p class="pillar-body">Stella applies technician skills, certifications, customer preferences, and Trade Intelligence from millions of service events to every recommendation. The right tech on the right job, every time — not the nearest available one.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-title">Schedulers stay in control</div>
+        <p class="pillar-body">Review, adjust, approve, or override before anything goes live. Stella shows its reasoning — tradeoffs, SLA risk, utilization impact — so your team trusts the plan before it hits the field.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="quote-card">
+        <span class="qmark">"</span>
+        <p class="qtext">Stella has been doing a good job of scheduling customers who have contract work over ones that don't.</p>
+        <div class="qattr">Service Manager &nbsp;·&nbsp; Early Access User</div>
+      </div>
+      <div class="quote-card">
+        <span class="qmark">"</span>
+        <p class="qtext">You can see exactly where the holes are in someone's week — like if someone has too much extinguisher work and not enough kitchen heads to balance them out. All of that detailed information is visible at a glance.</p>
+        <div class="qattr">Scheduler &nbsp;·&nbsp; Early Access User</div>
+      </div>
+    </div>
+
+    <div class="eye">Best fit for</div>
+    <div class="proof-card" style="margin-bottom:28px;">
+      <ul class="proof-list">
+        <li><span class="pdot"></span>Mid-to-large commercial service contractors with route complexity and centralized scheduling</li>
+        <li><span class="pdot"></span>Teams with planned, unscheduled work ready to be optimized — recurring inspections, contracted service visits, maintenance routes</li>
+        <li><span class="pdot"></span>Operational and office leaders accountable for technician utilization, SLA performance, and revenue capture</li>
+        <li><span class="pdot"></span>ServiceTrade customers on Premium or Enterprise plans</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="flywheel">
+    <div class="fw-eye">Stella AI &nbsp;·&nbsp; The full service lifecycle</div>
+    <div class="fw-title">Stella Schedule is one part of a bigger story.</div>
+    <p class="fw-body">Stella is ServiceTrade's suite of AI agents built to end the operational drag that costs commercial field service teams revenue — by eliminating busywork, applying institutional knowledge instantly, and clearing the path to scalable growth. Stella Schedule is where the journey starts. The full flywheel covers every stage of your operation.</p>
+    <div class="fw-agents">
+      <div class="fw-agent featured">
+        <div class="fwa-top"><span class="fwa-name featured-name">Stella Schedule</span><span class="fwa-tag tag-live">Now Available</span></div>
+        <div class="fwa-desc">Builds schedules around business priorities — matching the right tech to the right job to improve utilization, capture billable hours, and support smarter planning.</div>
+      </div>
+      <div class="fw-agent">
+        <div class="fwa-top"><span class="fwa-name">Stella Quote</span><span class="fwa-tag tag-live">Now Available</span></div>
+        <div class="fwa-desc">Converts service deficiencies into ready-to-review quotes with asset details, parts, labor, and scope already assembled.</div>
+      </div>
+      <div class="fw-agent">
+        <div class="fwa-top"><span class="fwa-name">Stella Invoice</span><span class="fwa-tag tag-live">Now Available</span></div>
+        <div class="fwa-desc">Moves completed work toward billing faster — checking details against completed work before delays or write-offs happen.</div>
+      </div>
+      <div class="fw-agent">
+        <div class="fwa-top"><span class="fwa-name">Stella Collect</span><span class="fwa-tag tag-live">Now Available</span></div>
+        <div class="fwa-desc">Reduces the time between completed service and collected revenue — protecting cash flow and reducing DSO.</div>
+      </div>
+      <div class="fw-agent">
+        <div class="fwa-top"><span class="fwa-name">Stella Service</span><span class="fwa-tag tag-soon">Coming Soon</span></div>
+        <div class="fwa-desc">Applies Trade Intelligence in the flow of service — prompting the right actions to reduce repeat visits and keep jobs moving.</div>
+      </div>
+      <div class="fw-agent">
+        <div class="fwa-top"><span class="fwa-name">Stella Sell</span><span class="fwa-tag tag-soon">Coming Soon</span></div>
+        <div class="fwa-desc">Analyzes asset history and past wins to identify the right accounts, recommend the right offers, and grow account revenue.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-tag">Stella Schedule &nbsp;·&nbsp; Stella AI Suite &nbsp;·&nbsp; ServiceTrade</div>
+    <div class="footer-ctas">
+      <button class="cta cta-s">Learn More</button>
+      <button class="cta cta-p">Book a Demo</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════ VERSION B ═══════════ -->
+<div class="version" id="vb">
+<div class="page">
+
+  <div class="hdr">
+    <div class="hdr-left">
+      <div class="hdr-name">SERVICETRADE</div>
+      <div class="hdr-sub">Stella AI &nbsp;·&nbsp; Stella Schedule</div>
+    </div>
+    <div class="hdr-badge">Now Available</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-eye">Scheduling Intelligence &nbsp;·&nbsp; Commercial Field Service</div>
+    <h1 class="hero-hl">Stop filling time slots.<br><span>Build around outcomes.</span></h1>
+    <p class="hero-body">Most scheduling tools give teams a board to manage and leave schedulers to do the rest — manually, under pressure, every day. Stella Schedule is different. It builds schedules around the outcomes that drive your business, so your team stops rebuilding the board from scratch and starts reviewing a plan that already has the details right.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-n"><span>20%</span></div><div class="stat-l">lift in billable hours per shift</div></div>
+    <div class="stat"><div class="stat-n"><span>30%</span></div><div class="stat-l">decrease in drive time</div></div>
+    <div class="stat"><div class="stat-n"><span>20%</span></div><div class="stat-l">increase in SLAs met</div></div>
+    <div class="stat"><div class="stat-n"><span>Day 1</span></div><div class="stat-l">works with your current data</div></div>
+  </div>
+
+  <div class="body">
+
+    <div class="eye orange" style="margin-top:28px;">Three things Stella Schedule changes</div>
+    <div class="pillars">
+      <div class="pillar orange-top">
+        <div class="pillar-title">Stop building from zero</div>
+        <p class="pillar-body">Stella takes on the hard part — remembering technician details, SLA urgency, route realities, and customer commitments — and delivers a ready-to-review schedule in seconds. Your team reviews and approves, not rebuilds.</p>
+      </div>
+      <div class="pillar orange-top">
+        <div class="pillar-title">Operational knowledge in every recommendation</div>
+        <p class="pillar-body">Stella applies 14 years of commercial service Trade Intelligence alongside your technician skills, certifications, and customer preferences. Expert scheduling becomes consistent and repeatable — not dependent on who happens to be working that day.</p>
+      </div>
+      <div class="pillar orange-top">
+        <div class="pillar-title">Adapt without rebuilding</div>
+        <p class="pillar-body">Tell Stella a tech is out, a window shifted, or a priority changed — in plain language. It applies new constraints instantly without forcing your team back to square one every time the day changes.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="quote-card">
+        <span class="qmark">"</span>
+        <p class="qtext">You don't have to drill into the job to figure out information. You can just say 'What do I have to confirm with my customers tomorrow?' That makes life so much easier.</p>
+        <div class="qattr">Operations Director &nbsp;·&nbsp; Early Access User</div>
+      </div>
+      <div class="quote-card">
+        <span class="qmark">"</span>
+        <p class="qtext">You can see exactly where the holes are in someone's week — like if someone has too much extinguisher work and not enough kitchen heads to balance them out. All of that detailed information is visible at a glance.</p>
+        <div class="qattr">Scheduler &nbsp;·&nbsp; Early Access User</div>
+      </div>
+    </div>
+
+    <div class="eye orange">Built for teams who</div>
+    <div class="proof-card" style="margin-bottom:28px;">
+      <ul class="proof-list">
+        <li><span class="pdot"></span>Are scheduling 2–14 days out and managing a near-term confirmation window — not same-day dispatch triage</li>
+        <li><span class="pdot"></span>Have schedulers juggling route complexity, technician constraints, and constant day-of changes manually</li>
+        <li><span class="pdot"></span>Want expert scheduling quality to survive turnover, growth, and busy seasons without adding operational chaos</li>
+        <li><span class="pdot"></span>Are running ServiceTrade on Premium or Enterprise plans</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="flywheel">
+    <div class="fw-eye">Stella AI &nbsp;·&nbsp; The full service lifecycle</div>
+    <div class="fw-title">Stella Schedule is one part of a bigger story.</div>
+    <p class="fw-body">Stella is ServiceTrade's suite of AI agents built to end the operational drag that costs commercial field service teams revenue — by eliminating busywork, applying institutional knowledge instantly, and clearing the path to scalable growth. Stella Schedule is where the scheduling journey starts. The full flywheel covers every stage of your operation.</p>
+    <div class="fw-agents">
+      <div class="fw-agent featured">
+        <div class="fwa-top"><span class="fwa-name featured-name">Stella Schedule</span><span class="fwa-tag tag-live">Now Available</span></div>
+        <div class="fwa-desc">Builds schedules around business priorities — matching the right tech to the right job to improve utilization, capture billable hours, and support smarter planning.</div>
+      </div>
+      <div class="fw-agent">
+        <div class="fwa-top"><span class="fwa-name">Stella Quote</span><span class="fwa-tag tag-live">Now Available</span></div>
+        <div class="fwa-desc">Converts service deficiencies into ready-to-review quotes with asset details, parts, labor, and scope already assembled.</div>
+      </div>
+      <div class="fw-agent">
+        <div class="fwa-top"><span class="fwa-name">Stella Invoice</span><span class="fwa-tag tag-live">Now Available</span></div>
+        <div class="fwa-desc">Moves completed work toward billing faster — checking details against completed work before delays or write-offs happen.</div>
+      </div>
+      <div class="fw-agent">
+        <div class="fwa-top"><span class="fwa-name">Stella Collect</span><span class="fwa-tag tag-live">Now Available</span></div>
+        <div class="fwa-desc">Reduces the time between completed service and collected revenue — protecting cash flow and reducing DSO.</div>
+      </div>
+      <div class="fw-agent">
+        <div class="fwa-top"><span class="fwa-name">Stella Service</span><span class="fwa-tag tag-soon">Coming Soon</span></div>
+        <div class="fwa-desc">Applies Trade Intelligence in the flow of service — prompting the right actions to reduce repeat visits and keep jobs moving.</div>
+      </div>
+      <div class="fw-agent">
+        <div class="fwa-top"><span class="fwa-name">Stella Sell</span><span class="fwa-tag tag-soon">Coming Soon</span></div>
+        <div class="fwa-desc">Analyzes asset history and past wins to identify the right accounts, recommend the right offers, and grow account revenue.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-tag">Stella Schedule &nbsp;·&nbsp; Stella AI Suite &nbsp;·&nbsp; ServiceTrade</div>
+    <div class="footer-ctas">
+      <button class="cta cta-s">Learn More</button>
+      <button class="cta cta-p">Book a Demo</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function show(v,btn){
+  document.querySelectorAll('.version').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tb-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('v'+v).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
